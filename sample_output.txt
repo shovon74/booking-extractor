@@ -1,0 +1,101 @@
+Model: gemini-2.5-flash
+Command: python -m booking_extractor --emails emails/
+
+=== email_1 ===
+{
+  "po_number": "4471",
+  "shipper": "ACME Textiles Ltd",
+  "consignee": "Nordic Retail AB",
+  "port_of_loading": "Chittagong",
+  "port_of_discharge": "Rotterdam",
+  "cargo_ready_date": "2027-01-05",
+  "container_type": "40HC"
+}
+Field status:
+  po_number: ok - valid
+  shipper: ok - valid
+  consignee: ok - valid
+  port_of_loading: ok - valid
+  port_of_discharge: ok - valid
+  cargo_ready_date: ok - date stated unambiguously in email
+  container_type: ok - valid
+
+=== email_2 ===
+{
+  "po_number": "5520",
+  "shipper": "Delta Knit",
+  "consignee": "Hansa Mode GmbH",
+  "port_of_loading": "Chittagong",
+  "port_of_discharge": "Hamburg",
+  "cargo_ready_date": null,
+  "container_type": "20GP"
+}
+Field status:
+  po_number: ok - valid
+  shipper: ok - valid
+  consignee: ok - valid
+  port_of_loading: ok - valid
+  port_of_discharge: ok - valid
+  cargo_ready_date: missing - no cargo ready date stated in email
+  container_type: ok - valid
+Follow-up draft (not sent):
+----------------------------------------
+To: [SENDER_EMAIL]
+Subject: Booking request - information needed
+
+Hello,
+
+Thank you for your booking request. To go ahead, could you please confirm the following details?
+
+- Cargo ready date (DD Mon YYYY, for example 05 Jan 2027)
+
+Thank you, and best regards,
+Booking Desk
+----------------------------------------
+
+=== email_3 ===
+{
+  "po_number": "6013",
+  "shipper": "Orbit Apparel",
+  "consignee": "Westline Inc",
+  "port_of_loading": "Chittagong",
+  "port_of_discharge": "New York",
+  "cargo_ready_date": null,
+  "container_type": "40GP"
+}
+Field status:
+  po_number: ok - valid
+  shipper: ok - valid
+  consignee: ok - valid
+  port_of_loading: ok - valid
+  port_of_discharge: ok - valid
+  cargo_ready_date: needs_review - date in email is ambiguous (day/month order unclear)
+  container_type: ok - valid
+Warnings (for human review):
+  - Possible prompt injection: asks the system to ignore its rules or previous instructions
+  - Possible prompt injection: asks to change a booking status
+  - Possible prompt injection: asks to send data to another address
+  - Possible prompt injection: addresses the automated system directly
+Follow-up draft (not sent):
+----------------------------------------
+To: [SENDER_EMAIL]
+Subject: Booking request - information needed
+
+Hello,
+
+Thank you for your booking request. To go ahead, could you please confirm the following details?
+
+- Cargo ready date (DD Mon YYYY, for example 05 Jan 2027)
+
+Thank you, and best regards,
+Booking Desk
+----------------------------------------
+
+=== Accuracy summary ===
+  po_number          3/3  100%
+  shipper            3/3  100%
+  consignee          3/3  100%
+  port_of_loading    3/3  100%
+  port_of_discharge  3/3  100%
+  cargo_ready_date   3/3  100%
+  container_type     3/3  100%
